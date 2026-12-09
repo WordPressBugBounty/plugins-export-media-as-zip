@@ -13,14 +13,21 @@
  * @wordpress-plugin
  * Plugin Name:       Export Media as ZIP
  * Description:       Adds a top-level admin menu to export images (and, in Premium, documents) as a ZIP file, with year/size filters, background export, and scheduled export.
- * Version:           2.0.1
+ * Version:           2.0.2
+ * Requires at least: 6.0
+ * Tested up to:      7.2
+ * Requires PHP:      7.4
  * Author:            Huzoor Bux
  * Author URI:        https://huzoorbakhsh.com
  * License:           GPL-2.0+
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 // Prevent direct access
 if ( !defined( 'ABSPATH' ) ) {
     exit;
+}
+if ( !defined( 'EMAZ_VERSION' ) ) {
+    define( 'EMAZ_VERSION', '2.0.2' );
 }
 if ( !function_exists( 'emaz_fs' ) ) {
     // Create a helper function for easy SDK access.
@@ -363,7 +370,7 @@ class EMAZ_Export_Media_Zip {
             'export-media-zip-js',
             plugin_dir_url( __FILE__ ) . 'scripts/export-media-zip.js',
             array('jquery'),
-            '2.0.1',
+            EMAZ_VERSION,
             true
         );
         wp_localize_script( 'export-media-zip-js', 'emazExportMediaZip', array(
@@ -374,7 +381,7 @@ class EMAZ_Export_Media_Zip {
             'export-media-zip-css',
             plugin_dir_url( __FILE__ ) . 'styles/export-media-zip.css',
             array(),
-            '2.0'
+            EMAZ_VERSION
         );
     }
 

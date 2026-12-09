@@ -1,18 +1,25 @@
-=== Export Media as ZIP ===
+=== Export Media as ZIP – Download Media Library Images ===
 Contributors: huzoorbakhsh, freemius
-Tags: media, export, zip, download images, backup
+Tags: media, export, zip, download images, media library
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Export images from your WordPress media library as a ZIP file — filter by year and image size before downloading. 
+Export your WordPress media library as a ZIP file. Filter by year and image size, then download in one click.
 
 == Description ==
 
 **Export Media as ZIP** is a lightweight plugin that lets administrators export images from the WordPress media library as a ZIP file. Choose exactly what to download using the year and image size filters before exporting.
+
+Useful when you need to:
+
+* Hand a client or designer all images from a site
+* Move media to another site or a staging copy
+* Keep an offline copy of your uploads without FTP or hosting panel access
+* Pull only one year's uploads, or only the original full-size files
 
 = Key Features =
 * Export JPG, PNG, GIF, JPEG, and WEBP images
@@ -20,9 +27,9 @@ Export images from your WordPress media library as a ZIP file — filter by year
 * **Filter by image size** — choose from Full Size (original) or any intermediate size registered by WordPress core, your active theme, or plugins (e.g. Thumbnail, Medium, Large, custom sizes)
 * Live export preview shows how many images match the current filters before you start
 * Real-time progress bar during export
-* Auto-expiring ZIP file — cleaned up automatically after 5 minutes
+* Private, auto-expiring ZIP files — stored outside public access, downloaded through an authenticated link, and removed after 5 minutes
 * Admin-only access
-* No external dependencies
+* No external services — exports are built on your own server
 
 = Premium Features =
 * **Document export** — include PDF, Word (doc/docx), Excel (xls/xlsx), and PowerPoint (ppt/pptx) files alongside images
@@ -33,9 +40,11 @@ Export images from your WordPress media library as a ZIP file — filter by year
 
 1. Upload the plugin folder to `/wp-content/plugins/export-media-as-zip` or install via the WordPress Plugin Directory.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Go to **Media > Export Media as ZIP**.
+3. Click **Export Media as ZIP** in the main admin menu.
 4. Use the **Year** and **Image Size** dropdowns to select what to export.
 5. Click **Export Images** and download the generated ZIP.
+
+The server needs the PHP `ZipArchive` extension, which most hosts enable by default.
 
 == Frequently Asked Questions ==
 
@@ -43,7 +52,7 @@ Export images from your WordPress media library as a ZIP file — filter by year
 Only users with the `manage_options` capability (administrators) can access the export page.
 
 = What file types are included? =
-Only image files — `.jpg`, `.jpeg`, `.png`, `.gif`, and `.webp`.
+The free version exports image files: `.jpg`, `.jpeg`, `.png`, `.gif`, and `.webp`. Premium can also include PDF, Word, Excel, and PowerPoint documents.
 
 = What image sizes can I export? =
 You can export the original uploaded file (Full Size) and any intermediate size WordPress has generated for that image. The available sizes depend on your active theme and plugins. The plugin uses `wp_get_registered_image_subsizes()` to list all registered sizes automatically.
@@ -52,7 +61,13 @@ You can export the original uploaded file (Full Size) and any intermediate size 
 Yes. The Year filter shows all years that have image uploads, with a count per year. Select one or more years before exporting.
 
 = Where is the ZIP file stored? =
-The ZIP is written temporarily to your uploads directory and deleted automatically after 5 minutes via a scheduled WP-Cron event.
+In a protected `emaz-exports` folder inside your uploads directory, under a random filename. It can only be downloaded through the plugin's authenticated download link. Manual exports expire after 5 minutes; emailed links from background and scheduled exports stay valid for 24 hours.
+
+= The export fails or the ZIP is empty. What should I check? =
+Make sure the PHP `ZipArchive` extension is enabled and that your uploads folder is writable. For very large libraries, narrow the export with the Year filter, or use Premium background export so it runs in chunks and does not hit the server's time limit.
+
+= Background or scheduled exports never arrive. Why? =
+Both run through WP-Cron, which only fires when someone visits the site. On low-traffic sites, or where `DISABLE_WP_CRON` is set, set up a real server cron job that calls `wp-cron.php`. Also confirm that your site can send email.
 
 = Will it export every size variant of every image? =
 Only sizes you check in the Image Size dropdown are included. If an intermediate size was never generated for a particular image, that file is silently skipped.
@@ -77,6 +92,12 @@ Premium users can configure a recurring export (daily, weekly, or monthly) using
 If you have any questions or need help, please open an issue on GitHub or contact me at huzoorbux@gmail.com.
 
 == Changelog ==
+
+= 2.0.2 =
+* Tested up to WordPress 7.2
+* Improved: the plugin's CSS and JS now use the plugin version for cache-busting, so browsers load the latest files after an update
+* Added Requires at least, Tested up to, and Requires PHP to the plugin header
+* Improved readme: corrected the menu location, documented file storage and troubleshooting
 
 = 2.0.1 =
 * Fixed: the same ZIP was downloaded no matter which year was selected (browser/CDN cache served the previous export from a fixed URL). Each export now gets its own unique filename.
@@ -111,3 +132,11 @@ If you have any questions or need help, please open an issue on GitHub or contac
 
 = 1.4 =
 * Initial release
+
+== Upgrade Notice ==
+
+= 2.0.2 =
+Adds WordPress 7.2 support and makes sure browsers load the updated CSS and JS after upgrading.
+
+= 2.0.1 =
+Security fix: export ZIPs are now stored privately and served only through an authenticated download. Recommended for all users.
